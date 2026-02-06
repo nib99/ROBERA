@@ -25,7 +25,6 @@
             line-height: 1.6;
             color: #333;
             background: #f8f9fa;
-            box-sizing: border-box;
         }
 
         html, body, #app-wrapper {
@@ -63,8 +62,6 @@
             justify-content: space-between;
             align-items: center;
             padding: 10px 0;
-            flex-wrap: wrap;
-            gap: 15px;
         }
 
         .logo {
@@ -76,14 +73,17 @@
             text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 140, 66, 0.6);
             letter-spacing: 1px;
             font-style: italic;
-            white-space: nowrap;
+        }
+
+        .logo-symbol {
+            color: #ff8c42;
+            margin-right: 8px;
         }
 
         nav {
             display: flex;
-            gap: 30px;
+            gap: 40px;
             align-items: center;
-            margin-right: auto;
         }
 
         nav a {
@@ -93,97 +93,37 @@
             font-size: 14px;
             transition: color 0.3s ease;
             cursor: pointer;
-            position: relative;
         }
 
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #ff8c42;
-            transition: width 0.3s ease;
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        .lang-switcher {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .lang-switcher-btn {
-            background: rgba(255,255,255,0.1);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-            padding: 8px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-        }
-
-        .lang-switcher-btn:hover {
-            background: rgba(255,140,66,0.2);
-            border-color: #ff8c42;
-        }
-
-        .lang-dropdown {
-            position: absolute;
-            top: 100%;
-            right: 0;
-            background: #0f3460;
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 6px;
-            margin-top: 8px;
-            min-width: 120px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.3s ease;
-            z-index: 2000;
-        }
-
-        .lang-dropdown.active {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .lang-option {
-            display: block;
-            width: 100%;
-            text-align: left;
-            padding: 10px 16px;
-            background: none;
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-
-        .lang-option:hover {
-            background: rgba(255,140,66,0.2);
+        nav a:hover {
             color: #ff8c42;
         }
 
-        .lang-option.active {
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .lang-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
             background: #ff8c42;
-            color: #0f3460;
-            font-weight: 700;
+            border-color: #ff8c42;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,140,66,0.2);
         }
 
         .mobile-menu-btn {
@@ -193,37 +133,6 @@
             color: white;
             font-size: 24px;
             cursor: pointer;
-            padding: 8px;
-        }
-
-        .mobile-menu-btn:hover {
-            opacity: 0.8;
-        }
-
-        .mobile-nav {
-            display: none;
-            width: 100%;
-            order: 3;
-            flex-direction: column;
-            gap: 10px;
-            background: rgba(22, 33, 62, 0.95);
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 10px;
-        }
-
-        .mobile-nav.active {
-            display: flex;
-        }
-
-        .mobile-nav a {
-            padding: 10px;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .mobile-nav a:hover {
-            background: rgba(255,140,66,0.2);
         }
 
         /* Hero Section */
@@ -862,58 +771,10 @@
             color: white;
         }
 
-        /* Loading spinner */
-        .spinner {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255,255,255,0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .hidden {
-            display: none;
-        }
-
         /* Responsive */
         @media (max-width: 768px) {
-            .logo {
-                font-size: 18px;
-                order: 1;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-                order: 2;
-            }
-
-            nav {
-                display: none;
-            }
-
-            .mobile-nav {
-                display: none;
-            }
-
-            .mobile-nav.active {
-                display: flex;
-            }
-
-            .lang-switcher {
-                order: 3;
-                width: 100%;
-                margin-right: 0;
-            }
-
             .hero h1 {
                 font-size: 2.1rem;
-                min-height: auto;
             }
 
             .hero p {
@@ -928,12 +789,28 @@
             .btn {
                 padding: 12px 24px;
                 font-size: 14px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-content {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .lang-switcher {
+                order: 3;
                 width: 100%;
             }
 
             .section-title {
                 font-size: 28px;
-                margin-bottom: 30px;
             }
 
             .about-content {
@@ -943,31 +820,10 @@
 
             .about-image {
                 min-height: 250px;
-                font-size: 60px;
             }
 
             .trust-signals {
-                grid-template-columns: repeat(2, 1fr);
-                margin-top: 50px;
-                gap: 15px;
-            }
-
-            .signal-number {
-                font-size: 32px;
-            }
-
-            .signal-label {
-                font-size: 12px;
-            }
-
-            .services-grid,
-            .testimonials-grid,
-            .projects-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .contact-form {
-                padding: 25px;
             }
 
             .floating-buttons {
@@ -979,15 +835,6 @@
                 width: 48px;
                 height: 48px;
                 font-size: 20px;
-            }
-
-            .header-content {
-                gap: 10px;
-            }
-
-            nav {
-                order: 3;
-                width: 100%;
             }
         }
 
@@ -1001,17 +848,7 @@
             }
 
             .logo {
-                font-size: 16px;
-                order: 1;
-            }
-
-            .mobile-menu-btn {
-                font-size: 20px;
-            }
-
-            .lang-switcher-btn {
-                padding: 6px 10px;
-                font-size: 12px;
+                font-size: 18px;
             }
 
             .hero {
@@ -1024,6 +861,7 @@
 
             .hero h1 {
                 font-size: 1.5rem;
+                min-height: auto;
                 margin-bottom: 15px;
             }
 
@@ -1050,52 +888,47 @@
                 margin-bottom: 30px;
             }
 
+            .services-grid,
+            .testimonials-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
             .contact-form {
-                padding: 20px;
+                padding: 25px;
             }
 
             .trust-signals {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .signal-number {
-                font-size: 28px;
-            }
-
-            .signal-label {
-                font-size: 11px;
-            }
-
-            .services-grid,
-            .testimonials-grid,
-            .projects-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
+                margin-top: 50px;
                 gap: 15px;
             }
 
-            .floating-buttons {
-                bottom: 8px;
-                right: 8px;
-                gap: 8px;
+            .signal-number {
+                font-size: 32px;
             }
 
-            .float-btn {
-                width: 44px;
-                height: 44px;
-                font-size: 18px;
+            .signal-label {
+                font-size: 12px;
             }
+        }
 
-            .mobile-nav {
-                padding: 10px;
-                gap: 8px;
-            }
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
 
-            .mobile-nav a {
-                padding: 8px;
-                font-size: 13px;
-            }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
         }
     </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -1108,15 +941,11 @@
      <div class="header-content">
       <div class="logo">
        ♤ ROBERA G/CONSTRUCTION ♤
-      </div><button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
       <nav id="main-nav"><a onclick="scrollToSection('home')">Home</a> <a onclick="scrollToSection('about')">About</a> <a onclick="scrollToSection('services')">Services</a> <a onclick="scrollToSection('projects')">Projects</a> <a onclick="scrollToSection('testimonials')">Testimonials</a> <a onclick="scrollToSection('contact')">Contact</a>
       </nav>
-      <div class="lang-switcher"><button class="lang-switcher-btn" onclick="toggleLangDropdown()"> <span id="lang-display">EN</span> <span>⌄</span> </button>
-       <div class="lang-dropdown" id="lang-dropdown"><button class="lang-option active" onclick="setLanguage('en')">English</button> <button class="lang-option" onclick="setLanguage('or')">Oromo</button> <button class="lang-option" onclick="setLanguage('am')">አማርኛ</button>
-       </div>
-      </div>
-     </div>
-     <div class="mobile-nav" id="mobile-nav"><a onclick="scrollToSection('home'); toggleMobileMenu();">Home</a> <a onclick="scrollToSection('about'); toggleMobileMenu();">About</a> <a onclick="scrollToSection('services'); toggleMobileMenu();">Services</a> <a onclick="scrollToSection('projects'); toggleMobileMenu();">Projects</a> <a onclick="scrollToSection('testimonials'); toggleMobileMenu();">Testimonials</a> <a onclick="scrollToSection('contact'); toggleMobileMenu();">Contact</a>
+      <div class="lang-switcher"><button class="lang-btn active" onclick="setLanguage('en')">EN</button> <button class="lang-btn" onclick="setLanguage('or')">OM</button> <button class="lang-btn" onclick="setLanguage('am')">አ</button>
+      </div><button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
      </div>
     </div>
    </header><!-- Hero Section -->
@@ -1166,22 +995,30 @@
    <section id="about" class="section alt-bg">
     <div class="container">
      <h2 class="section-title" id="about-title">About Us</h2>
-     <div class="about-content">
+     <p class="section-subtitle" id="about-subtitle">Building Excellence Through Experience and Integrity</p>
+     <div class="about-grid">
       <div class="about-text">
        <p id="about-para1">We are a professional general construction company delivering high-quality residential, commercial, and industrial projects. Our work is built on safety, precision, and long-term value.</p>
-       <div class="about-values">
-        <div class="value-item"><span class="value-icon">✔</span> <span class="value-text" id="about-list1">Licensed &amp; Certified Professionals</span>
-        </div>
-        <div class="value-item"><span class="value-icon">✔</span> <span class="value-text" id="about-list2">Safety &amp; Compliance Standards</span>
-        </div>
-        <div class="value-item"><span class="value-icon">✔</span> <span class="value-text" id="about-list3">Quality Materials &amp; Skilled Team</span>
-        </div>
-        <div class="value-item"><span class="value-icon">✔</span> <span class="value-text" id="about-list4">On-Time Project Delivery</span>
-        </div>
-       </div>
+       <ul class="about-list">
+        <li id="about-list1">✔ Licensed &amp; Certified Professionals</li>
+        <li id="about-list2">✔ Safety &amp; Compliance Standards</li>
+        <li id="about-list3">✔ Quality Materials &amp; Skilled Team</li>
+        <li id="about-list4">✔ On-Time Project Delivery</li>
+       </ul>
       </div>
-      <div class="about-image">
-       🏢
+      <div class="about-cards">
+       <div class="card">
+        <h3 id="mission-title">Our Mission</h3>
+        <p id="mission-text">Deliver reliable and high-quality construction solutions.</p>
+       </div>
+       <div class="card">
+        <h3 id="vision-title">Our Vision</h3>
+        <p id="vision-text">Be a trusted leader in modern construction.</p>
+       </div>
+       <div class="card">
+        <h3 id="values-title">Our Values</h3>
+        <p id="values-text">Quality, Safety, Integrity, Excellence.</p>
+       </div>
       </div>
      </div>
     </div>
@@ -1189,21 +1026,67 @@
    <section id="services" class="section">
     <div class="container">
      <h2 class="section-title" id="services-title">Our Services</h2>
-     <div class="services-grid" id="services-container"></div>
+     <div class="services-grid" id="services-container">
+      <div class="service-card"><span>🏗️</span>
+       <h3>General Construction</h3>
+       <p>End-to-end construction services with quality and precision.</p>
+      </div>
+      <div class="service-card"><span>🔧</span>
+       <h3>Renovation</h3>
+       <p>Modern renovation solutions for residential and commercial spaces.</p>
+      </div>
+      <div class="service-card"><span>📐</span>
+       <h3>Design &amp; Build</h3>
+       <p>Integrated design and construction for faster delivery.</p>
+      </div>
+      <div class="service-card"><span>🛠️</span>
+       <h3>Maintenance</h3>
+       <p>Ongoing maintenance to ensure safety and durability.</p>
+      </div>
+     </div>
     </div>
    </section><!-- Projects Section -->
    <section id="projects" class="section alt-bg">
     <div class="container">
      <h2 class="section-title" id="projects-title">Our Projects</h2>
-     <div class="filter-buttons" id="filter-buttons"><button class="filter-btn active" data-filter="all">All</button> <button class="filter-btn" data-filter="residential">Residential</button> <button class="filter-btn" data-filter="commercial">Commercial</button> <button class="filter-btn" data-filter="industrial">Industrial</button>
+     <div class="project-filters"><button class="filter active" data-filter="all">All</button> <button class="filter" data-filter="residential">Residential</button> <button class="filter" data-filter="commercial">Commercial</button> <button class="filter" data-filter="industrial">Industrial</button>
      </div>
-     <div class="projects-grid" id="projects-container"></div>
+     <div class="projects-grid" id="projects-container">
+      <div class="project-card residential">
+       <div class="project-image">
+        🏠
+       </div>
+       <div class="project-info">
+        <h3>Residential Building</h3>
+        <p>Addis Ababa · Full Construction �� 2024</p>
+       </div>
+      </div>
+      <div class="project-card commercial">
+       <div class="project-image">
+        🏬
+       </div>
+       <div class="project-info">
+        <h3>Commercial Complex</h3>
+        <p>Adama · Design &amp; Build · 2023</p>
+       </div>
+      </div>
+      <div class="project-card industrial">
+       <div class="project-image">
+        🏭
+       </div>
+       <div class="project-info">
+        <h3>Industrial Facility</h3>
+        <p>Hawassa · Industrial Construction · 2022</p>
+       </div>
+      </div>
+     </div>
     </div>
    </section><!-- Testimonials Section -->
    <section id="testimonials">
     <div class="container">
      <h2 class="section-title" id="testimonials-title">Client Testimonials</h2>
-     <div class="testimonials-grid" id="testimonials-container"></div>
+     <div class="testimonials-grid" id="testimonials-container"><!-- Testimonials loaded from Firebase -->
+     </div>
     </div>
    </section><!-- Contact Section -->
    <section id="contact" class="alt-bg">
@@ -1278,6 +1161,7 @@
    </div>
   </div>
   <script>
+        // Dynamic hero text rotation
         const heroTexts = [
             "Building Strong Foundations for a Better Future",
             "Quality Construction. Trusted Results.",
@@ -1286,26 +1170,32 @@
         ];
 
         let textIndex = 0;
-        let currentLanguage = 'en';
-        let currentConfig = {
-            company_name: '♤ROBERA G/CONSTRUCTION♤',
-            company_phone: '+251913825444',
-            company_location: 'Finfinnee, Ethiopia',
-            hero_title: 'Professional Construction Services',
-            years_experience: '25'
-        };
+        const heroTextElement = document.getElementById("hero-text");
 
-        const defaultConfig = { ...currentConfig };
+        function rotateHeroText() {
+            heroTextElement.style.opacity = 0;
+            setTimeout(() => {
+                textIndex = (textIndex + 1) % heroTexts.length;
+                heroTextElement.textContent = heroTexts[textIndex];
+                heroTextElement.style.opacity = 1;
+            }, 500);
+        }
 
+        setInterval(rotateHeroText, 4000);
+
+        // Language translations
         const translations = {
             en: {
-                'hero-subtitle': 'We deliver reliable, high-quality construction services with a commitment to safety, durability, and excellence.',
+                'hero-title': 'Professional Construction Services',
+                'hero-subtitle': 'Building Excellence, Creating Futures',
                 'about-title': 'About Us',
-                'about-para1': 'We are a professional general construction company delivering high-quality residential, commercial, and industrial projects. Our work is built on safety, precision, and long-term value.',
-                'about-list1': 'Licensed & Certified Professionals',
-                'about-list2': 'Safety & Compliance Standards',
-                'about-list3': 'Quality Materials & Skilled Team',
-                'about-list4': 'On-Time Project Delivery',
+                'about-heading': 'Excellence in Construction',
+                'about-para1': 'Robera Megersa Construction has been delivering world-class building solutions for over 25 years. We specialize in comprehensive construction services across residential, commercial, and industrial sectors.',
+                'about-para2': 'Our commitment to quality, safety, and professionalism has earned us the trust of hundreds of satisfied clients throughout Ethiopia.',
+                'value1': 'Professional team with decades of combined experience',
+                'value2': 'Adherence to international safety and quality standards',
+                'value3': 'On-time project delivery and transparent communication',
+                'value4': 'State-of-the-art equipment and proven methodologies',
                 'services-title': 'Our Services',
                 'projects-title': 'Our Projects',
                 'testimonials-title': 'Client Testimonials',
@@ -1329,13 +1219,16 @@
                 'footer-copyright': '© 2024 Robera Megersa Construction. All rights reserved.'
             },
             or: {
-                'hero-subtitle': 'Tajaajila ijaarsa ogummaa keessatti karoor, daandii, fi midhaa kennina.',
+                'hero-title': 'Tajaajila Ijaarsa Herregaa',
+                'hero-subtitle': 'Gammachisuun Gamtaan, Yeroo Futura Uumuun',
                 'about-title': 'Waamuunni',
-                'about-para1': 'Ijaarsa Robera Megersa kun tajaajila ijaarsa ogummaa kanaan jira. Hojii keena nageenya, sirna, fi gatii dheeraa irratti hundaa\'a.',
-                'about-list1': 'Ogeeyyii Licansii fi Mirga Qabu',
-                'about-list2': 'Addeessaa Nageenya fi Sirna Fayyadamaa',
-                'about-list3': 'Meeshaa Midhaa fi Garee Ogummaa',
-                'about-list4': 'Kennaa Tajaaajila Yeroo Sirrii',
+                'about-heading': 'Gammachisuun Ijaarsa Herregaa',
+                'about-para1': 'Ijaarsa Robera Megersa kun waggaa 25 ol tajaajila ijaarsa ogummaa kanaan gaafatamtu eegamtee jira. Faannnii ijaarsa guutuu yeroo-abbaa fi abbaa-dhuma ciminaa hirsuun hojjechaa jira.',
+                'about-para2': 'Karoorsi nu gammachisuusaa, nageenya fi hojii herregaa keessa qabsisan namichaa hundaa Itoophiyaa keessa gara itti dhiisuun jira.',
+                'value1': 'Garee herrega nam-adda addaan waggaa gaarii waliin jira',
+                'value2': 'Addeessaa nageenya fi midhaa addaa addaatti wajjin',
+                'value3': 'Kennaa tajaaajila yeroo irratti gaaffii barbaadaa waliin',
+                'value4': 'Meeshaalee biraacha ogummaa herregaa kanaan',
                 'services-title': 'Tajaajiloonni Nuu',
                 'projects-title': 'Midhaa Nuu',
                 'testimonials-title': 'Yaadaa Namichaa',
@@ -1359,17 +1252,20 @@
                 'footer-copyright': '© 2024 Ijaarsa Robera Megersa. Mirga Guutummaa.'
             },
             am: {
-                'hero-subtitle': 'ከፍተኛ ጥራት ያለው የግንባታ አገልግሎቶችን በደህንነት እና ፍቃደኛነት ለእናንተ ይሰጣል።',
+                'hero-title': 'ሙ���ዊ የግንባታ አገልግሎቶች',
+                'hero-subtitle': 'ታላቅነት በግንባታ፣ ወደፊት በመፍጠር',
                 'about-title': 'ስለ ኛ',
-                'about-para1': 'ሮበራ መገርሳ ግንባታ ሙያዊ ግንባታ ኩባንያ ሲሆን የመኖሪያ፣ የንግድ እና የተለያዩ ግንባታ አገልግሎቶችን ይሰጣል።',
-                'about-list1': 'ባለፍቃድ የሙያ ባለሙያዎች',
-                'about-list2': 'ደህንነት እና ማዛመጃ ደረጃዎች',
-                'about-list3': 'ጥራት ያለው ቁሳቁስ እና ብሩክ ቡድን',
-                'about-list4': 'ወቅታዊ ፕሮጀክት ሙሉ',
+                'about-heading': 'ታላቅነት በግንባታ',
+                'about-para1': 'ሮበራ መገርሳ ግንባታ ከ25 ዓመታት በላይ ሙያዊ የግንባታ አገልግሎቶችን ይሰጣል። በመ�� አዳራሻ፣ ��ግድ እና ���ንዱስትሪ ሴክተሮች የግንባታ አገልግሎቶች ይሰጣል።',
+                'about-para2': 'ለልምምድ፣ ደህንነት እና ሙያዊ ሥራ ያለው ቁርጠኝነት በኢትዮጵያ አቅማቸው ሙሉ ደንበኞች ያስገኛናል።',
+                'value1': 'ሙያዊ ቡድን በቅርጫት ዓመታት ልምምድ',
+                'value2': '国际 ደህንነት እና ጥራት መስፈርቶች',
+                'value3': 'ወቅታዊ ፕሮጀ���� ምሰላት እና ግልጽ ግንኙነት',
+                'value4': 'ዘመናዊ መሳሪያዎች እና የተረጋገጡ ዘዴዎች',
                 'services-title': 'አገልግሎቶቻችን',
                 'projects-title': 'ፕሮጀክቶቻችን',
                 'testimonials-title': 'ደንበኞች ምስክርነት',
-                'contact-title': 'ኛ ያገኙ',
+                'contact-title': '�����ኛ ያገኙን',
                 'call-label': 'ይደውሉ',
                 'whatsapp-label': 'ዋትስ አፕ',
                 'location-label': 'ሳይት',
@@ -1380,149 +1276,32 @@
                 'form-name-label': 'ሙሉ ስም',
                 'form-email-label': 'ኢሜይል',
                 'form-phone-label': 'ስልክ',
-                'form-subject-label': 'ርዕስ',
+                'form-subject-label': 'ዋና ነገር',
                 'form-message-label': 'መልእክት',
                 'submit-btn': 'ላክ',
                 'quick-links': 'ፈጣን ሊንኮች',
-                'contact-info': 'Contact Info',
-                'developer-title': 'ገንቢ',
-                'footer-copyright': '© 2024 ሮበራ መገርሳ ግንባታ. ሁሉም መብቶች የተጠበቀ።'
+                'contact-info': 'ብዛት ሙሉ መረጃ',
+                'developer-title': 'ዲቬሎ��ር',
+                'footer-copyright': '© 2024 ሮበራ መገርሳ ግንባታ�� ሁሉም መብቶች የተጠበቀ።'
             }
         };
 
-        function toggleMobileMenu() {
-            const mobileNav = document.getElementById('mobile-nav');
-            mobileNav.classList.toggle('active');
-        }
+        // Configuration for Element SDK
+        const defaultConfig = {
+            company_name: '♤ROBERA G/CONSTRUCTION♤',
+            company_phone: '+251913825444',
+            company_location: 'Finfinnee, Ethiopia',
+            hero_title: 'Professional Construction Services',
+            years_experience: '25'
+        };
 
-        function toggleLangDropdown() {
-            const dropdown = document.getElementById('lang-dropdown');
-            dropdown.classList.toggle('active');
-        }
+        let currentConfig = { ...defaultConfig };
+        let currentLanguage = 'en';
+        let allProjects = [];
+        let allServices = [];
+        let allTestimonials = [];
 
-        document.addEventListener('click', function(event) {
-            const langSwitcher = document.querySelector('.lang-switcher');
-            if (!langSwitcher.contains(event.target)) {
-                document.getElementById('lang-dropdown').classList.remove('active');
-            }
-        });
-
-        function setLanguage(lang) {
-            currentLanguage = lang;
-            const langDisplay = document.getElementById('lang-display');
-            langDisplay.textContent = lang.toUpperCase();
-            
-            document.querySelectorAll('.lang-option').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            Object.keys(translations[lang]).forEach(key => {
-                const element = document.getElementById(key);
-                if (element) {
-                    element.textContent = translations[lang][key];
-                }
-            });
-
-            renderServices();
-            document.getElementById('lang-dropdown').classList.remove('active');
-        }
-
-        function scrollToSection(sectionId) {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                section.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        function rotateHeroText() {
-            const heroTextElement = document.getElementById("hero-text");
-            heroTextElement.style.opacity = 0;
-            setTimeout(() => {
-                textIndex = (textIndex + 1) % heroTexts.length;
-                heroTextElement.textContent = heroTexts[textIndex];
-                heroTextElement.style.opacity = 1;
-            }, 500);
-        }
-
-        setInterval(rotateHeroText, 4000);
-
-        function renderServices() {
-            const container = document.getElementById('services-container');
-            if (!container) return;
-
-            const services = [
-                {
-                    id: 'service-1',
-                    title_en: 'General Construction',
-                    title_or: 'Ijaarsa Guutuu',
-                    title_am: 'አጠቃላይ ግንባታ',
-                    desc_en: 'End-to-end construction services with quality and precision.',
-                    desc_or: 'Tajaajila ijaarsa guutuu midhaa ogummaa fi sirna.',
-                    desc_am: 'ሙሉ ግንባታ አገልግሎቶች ጥራት እና ትክክለኛነት ጋር።',
-                    icon: '🏗️'
-                },
-                {
-                    id: 'service-2',
-                    title_en: 'Renovation',
-                    title_or: 'Haarumsa',
-                    title_am: 'ማሳሪያ',
-                    desc_en: 'Modern renovation solutions for residential and commercial spaces.',
-                    desc_or: 'Haarumsa midhaa keenyaa fi tajaajila guutuu.',
-                    desc_am: 'ዘመናዊ ማሳሪያ መፍትሄዎች ቤት እና ንግድ ቦታዎች።',
-                    icon: '🔧'
-                },
-                {
-                    id: 'service-3',
-                    title_en: 'Design & Build',
-                    title_or: 'Kaakaa fi Ijaarsa',
-                    title_am: 'ዲዛይን እና ግንባታ',
-                    desc_en: 'Integrated design and construction for faster delivery.',
-                    desc_or: 'Kaakaa fi ijaarsa walidhaafuu kennaa.",
-                    desc_am: 'በተዋሃደ ዲዛይን እና ግንባታ በፍጥነት ያስገኛል።',
-                    icon: '📐'
-                },
-                {
-                    id: 'service-4',
-                    title_en: 'Maintenance',
-                    title_or: 'Kunuunsa',
-                    title_am: 'ጠብቃና',
-                    desc_en: 'Ongoing maintenance to ensure safety and durability.',
-                    desc_or: 'Kunuunsa dheeraa nageenya fi daandii eegaa.',
-                    desc_am: 'የቋሚ ጠብቃና ደህንነት እና ዘላቂነት ለማረጋገጥ።',
-                    icon: '🛠️'
-                }
-            ];
-
-            container.innerHTML = '';
-            services.forEach(service => {
-                const titleKey = `title_${currentLanguage}`;
-                const descKey = `desc_${currentLanguage}`;
-                const card = document.createElement('div');
-                card.className = 'service-card';
-                card.innerHTML = `
-                    <div class="service-icon">${service.icon}</div>
-                    <h3>${service[titleKey] || service.title_en}</h3>
-                    <p>${service[descKey] || service.desc_en}</p>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function setupProjectFilters() {
-            const buttons = document.querySelectorAll("#filter-buttons .filter-btn");
-            const cards = document.querySelectorAll(".projects-grid .project-card");
-
-            buttons.forEach(btn => {
-                btn.addEventListener("click", () => {
-                    buttons.forEach(b => b.classList.remove("active"));
-                    btn.classList.add("active");
-                    const filter = btn.dataset.filter;
-                    cards.forEach(card => {
-                        card.style.display = filter === "all" || card.classList.contains(filter) ? "block" : "none";
-                    });
-                });
-            });
-        }
-
+        // Initialize Element SDK
         async function initializeElementSdk() {
             if (!window.elementSdk) return;
             
@@ -1532,7 +1311,7 @@
                     currentConfig = config;
                     updateUIWithConfig();
                 },
-                mapToCapabilities: () => ({
+                mapToCapabilities: (config) => ({
                     recolorables: [],
                     borderables: [],
                     fontEditable: undefined,
@@ -1549,30 +1328,167 @@
         }
 
         function updateUIWithConfig() {
-            document.getElementById('exp-years').textContent = currentConfig.years_experience || '25';
-            document.getElementById('phone-display').href = 'tel:' + (currentConfig.company_phone || '+251913825444');
-            document.getElementById('location-display').textContent = currentConfig.company_location || 'Finfinnee, Ethiopia';
-            const whatsapp = 'https://wa.me/' + (currentConfig.company_phone || '+251913825444').replace(/\D/g, '');
-            document.getElementById('whatsapp-display').href = whatsapp;
-            const floatPhone = document.querySelector('.float-phone');
-            if (floatPhone) floatPhone.href = whatsapp;
-            const floatCall = document.querySelector('.float-call');
-            if (floatCall) floatCall.href = 'tel:' + currentConfig.company_phone;
+            document.getElementById('hero-title').textContent = currentConfig.hero_title || defaultConfig.hero_title;
+            document.getElementById('phone-display').textContent = currentConfig.company_phone || defaultConfig.company_phone;
+            document.getElementById('phone-display').href = 'tel:' + (currentConfig.company_phone || defaultConfig.company_phone);
+            document.getElementById('location-display').textContent = currentConfig.company_location || defaultConfig.company_location;
+            document.getElementById('exp-years').textContent = currentConfig.years_experience || defaultConfig.years_experience;
+            document.getElementById('whatsapp-display').href = 'https://wa.me/' + (currentConfig.company_phone || defaultConfig.company_phone).replace(/\D/g, '');
+            
+            const floatingPhone = document.querySelector('.float-phone');
+            if (floatingPhone) {
+                floatingPhone.href = 'https://wa.me/' + (currentConfig.company_phone || defaultConfig.company_phone).replace(/\D/g, '');
+            }
+            const floatingCall = document.querySelector('.float-call');
+            if (floatingCall) {
+                floatingCall.href = 'tel:' + (currentConfig.company_phone || defaultConfig.company_phone);
+            }
         }
 
+        // Initialize Data SDK
         async function initializeDataSdk() {
             if (!window.dataSdk) return;
 
             const dataHandler = {
                 onDataChanged(data) {
-                    // Data handling for future use
+                    // Separate data by type
+                    allProjects = data.filter(item => item.type === 'project');
+                    allServices = data.filter(item => item.type === 'service');
+                    allTestimonials = data.filter(item => item.type === 'testimonial');
+                    
+                    renderServices();
+                    renderProjects('all');
+                    renderTestimonials();
                 }
             };
 
             const initResult = await window.dataSdk.init(dataHandler);
-            if (!initResult.isOk) console.error('Failed to initialize data SDK');
+            if (!initResult.isOk) {
+                console.error('Failed to initialize data SDK');
+            }
         }
 
+        // Language switching
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update all text elements
+            Object.keys(translations[lang]).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Toggle mobile menu
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            nav.style.display = nav.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // Render services
+        function renderServices() {
+            const container = document.getElementById('services-container');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            const defaultServices = [
+                {
+                    id: 'service-1',
+                    title_en: 'General Construction',
+                    title_or: 'Ijaarsa Guutuu',
+                    title_am: 'አጠቃላይ ግንባታ',
+                    desc_en: 'Comprehensive building construction from foundation to completion',
+                    desc_or: 'Ijaarsa guutuu waliigalaa irraa seenee xumaasaatti',
+                    desc_am: '���ሉ ግንባታ አገልግሎት ��መሰረት ወደ ማጠናቀቅ',
+                    icon: '🏢'
+                },
+                {
+                    id: 'service-2',
+                    title_en: 'Renovation',
+                    title_or: 'Haarumsa',
+                    title_am: 'ግንባታ ማሻሻያ',
+                    desc_en: 'Expert renovation and restoration of existing structures',
+                    desc_or: 'Haarumsa ogummaa kan midhaa jiru haaruu irra',
+                    desc_am: 'ሙያዊ ማሳሪያ እና ወደቅ ሆኖ ያለ ስሪት መፍጠር',
+                    icon: '🔨'
+                },
+                {
+                    id: 'service-3',
+                    title_en: 'Design & Build',
+                    title_or: 'Kaakaa fi Ijaarsa',
+                    title_am: 'ስዲዝን እና ግንባታ',
+                    desc_en: 'Complete design to construction management services',
+                    desc_or: 'Kaakaa irraa ijaarsa xumaasaatti bulchiinsa',
+                    desc_am: 'ቅድስያ ሥራ ወደ ግንባታ ፍቃድ አገልግሎቶች',
+                    icon: '📐'
+                },
+                {
+                    id: 'service-4',
+                    title_en: 'Maintenance',
+                    title_or: 'Kunuunsa',
+                    title_am: 'ጠብቃና',
+                    desc_en: 'Professional maintenance and repair services',
+                    desc_or: 'Tajaajila kunuunsa fi herreega ogummaa',
+                    desc_am: 'ሙያዊ ጠብቃና እና ጥገናገና አገልግሎቶች',
+                    icon: '🛠️'
+                }
+            ];
+
+            defaultServices.forEach(service => {
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                const titleKey = `title_${currentLanguage}`;
+                const descKey = `desc_${currentLanguage}`;
+                card.innerHTML = `
+                    <div class="service-icon">${service.icon}</div>
+                    <h3>${service[titleKey] || service.title_en}</h3>
+                    <p>${service[descKey] || service.desc_en}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Project filtering
+        function setupProjectFilters() {
+            const filters = document.querySelectorAll(".project-filters .filter");
+            const projects = document.querySelectorAll(".project-card");
+
+            filters.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filters.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+
+                    const category = btn.dataset.filter;
+
+                    projects.forEach(project => {
+                        project.style.display =
+                            category === "all" || project.classList.contains(category)
+                                ? "block"
+                                : "none";
+                    });
+                });
+            });
+        }
+
+        // Render testimonials
+        function renderTestimonials() {
+            // Testimonials are handled separately
+        }
+
+        // Handle contact form
         async function handleContactForm(event) {
             event.preventDefault();
             
@@ -1595,40 +1511,46 @@
                     created_at: new Date().toISOString()
                 };
 
+                // Save to Data SDK if available
                 if (window.dataSdk) {
                     const result = await window.dataSdk.create(formData);
                     if (result.isOk) {
-                        formStatus.textContent = currentLanguage === 'en' ? 'Message sent successfully!' : currentLanguage === 'or' ? 'Ergaa milka\'awa!' : 'መልእክት ተልኳል!';
+                        formStatus.textContent = currentLanguage === 'en' ? 'Message sent successfully!' : currentLanguage === 'or' ? 'Ergaa seenuun milka\'awa!' : 'መልእክት በተሳካ መልኩ ተልኳል!';
                         formStatus.className = 'form-status success';
                         form.reset();
                     } else {
                         throw new Error(result.error);
                     }
                 } else {
-                    formStatus.textContent = currentLanguage === 'en' ? 'Message sent successfully!' : currentLanguage === 'or' ? 'Ergaa milka\'awa!' : 'መልእክት ተልኳል!';
+                    formStatus.textContent = currentLanguage === 'en' ? 'Message sent successfully!' : currentLanguage === 'or' ? 'Ergaa seenuun milka\'awa!' : 'መልእክት በተሳካ መልኩ ተልኳል!';
                     formStatus.className = 'form-status success';
                     form.reset();
                 }
             } catch (error) {
-                formStatus.textContent = currentLanguage === 'en' ? 'Error sending message.' : currentLanguage === 'or' ? 'Dhadhabbii.' : 'Dhadhabbii.';
+                formStatus.textContent = currentLanguage === 'en' ? 'Error sending message. Please try again.' : currentLanguage === 'or' ? 'Dhadhabbii ergaa seenuun. Yaali irra.' : 'መልእክት ላክ ላይ ስህተት. እንደገና ይሞክሩ።';
                 formStatus.className = 'form-status error';
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = translations[currentLanguage]['submit-btn'];
-                setTimeout(() => formStatus.className = 'form-status', 4000);
+                submitBtn.innerHTML = currentLanguage === 'en' ? 'Send Message' : currentLanguage === 'or' ? 'Ergaa Ergi' : '��ክ';
+                setTimeout(() => {
+                    formStatus.className = 'form-status';
+                }, 4000);
             }
         }
 
+        // Initialize everything on page load
         async function initialize() {
             await initializeElementSdk();
             await initializeDataSdk();
             updateUIWithConfig();
             renderServices();
+            renderTestimonials();
             setupProjectFilters();
             setLanguage('en');
         }
 
+        // Start initialization
         initialize();
     </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c9e25b740018a61',t:'MTc3MDQxNzYwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c9e25b6b7f78a61',t:'MTc3MDQxNzYwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
